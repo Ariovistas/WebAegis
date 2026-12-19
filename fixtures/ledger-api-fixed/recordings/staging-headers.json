@@ -1,0 +1,32 @@
+{
+  "webaegis_recording": 1,
+  "source": "Headers copied from the isolated local fixture after the fixes. Cookie values replaced with REDACTED.",
+  "exchanges": [
+    {
+      "label": "GET /",
+      "url_scheme": "https",
+      "content_type": "text/html; charset=utf-8",
+      "response_headers": [
+        ["Content-Type", "text/html; charset=utf-8"],
+        ["Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'"],
+        ["Strict-Transport-Security", "max-age=31536000; includeSubDomains"],
+        ["X-Content-Type-Options", "nosniff"],
+        ["Referrer-Policy", "no-referrer"],
+        ["Set-Cookie", "ledger_session=REDACTED; Path=/; Secure; HttpOnly; SameSite=Strict"]
+      ]
+    },
+    {
+      "label": "GET /entries",
+      "url_scheme": "https",
+      "content_type": "application/json",
+      "response_headers": [
+        ["Content-Type", "application/json"],
+        ["Strict-Transport-Security", "max-age=31536000; includeSubDomains"],
+        ["X-Content-Type-Options", "nosniff"],
+        ["Cache-Control", "no-store"],
+        ["Access-Control-Allow-Origin", "https://ledger.example"],
+        ["Access-Control-Allow-Credentials", "true"]
+      ]
+    }
+  ]
+}

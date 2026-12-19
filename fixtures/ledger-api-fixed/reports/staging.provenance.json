@@ -1,0 +1,9 @@
+{
+  "webaegis_provenance": 1,
+  "tool": "ZAP",
+  "mode": "passive",
+  "fixture_profile": "ledger-local-fixture",
+  "target": "isolated local fixture (no external hosts)",
+  "passive_queue_drained": true,
+  "recorded_by": "demo"
+}

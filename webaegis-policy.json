@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "fail_on_severity": "high",
+  "min_confidence": "medium",
+  "required_adapters": ["static", "secrets", "dependencies", "openapi", "headers"],
+  "max_advisory_age_days": null
+}

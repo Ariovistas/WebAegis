@@ -1,0 +1,18 @@
+# Local demo: docker compose up --build, then open http://127.0.0.1:8765
+# Sign in with the demo's fake accounts (see README). The port is published on loopback only.
+services:
+  webaegis:
+    build: .
+    image: webaegis:1.0.0
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - webaegis-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  webaegis-data:

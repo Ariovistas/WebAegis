@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: Shopfront API
+  version: 1.5.0
+servers:
+  - url: https://api.shopfront.example/v1
+  - url: http://localhost:8000/v1
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      x-public: true
+      security: []
+      responses:
+        "200": { description: OK }
+  /orders:
+    get:
+      summary: List my orders
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+  /orders/{id}:
+    delete:
+      summary: Cancel an order
+      responses:
+        "204": { description: Cancelled }
+        "401": { description: Not signed in }
+        "403": { description: Not your order }
+  /refunds:
+    post:
+      summary: Request a refund
+      responses:
+        "202": { description: Accepted }
+        "401": { description: Not signed in }
+  /admin/reports:
+    get:
+      summary: Sales reports
+      security:
+        - adminKey: []
+      responses:
+        "200":
+          $ref: "#/components/responses/Report"
+        "403": { description: Not an admin }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    adminKey:
+      type: apiKey
+      in: header
+      name: X-Admin-Key
+  responses:
+    Report:
+      description: Report data

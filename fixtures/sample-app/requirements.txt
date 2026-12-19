@@ -1,0 +1,5 @@
+# Fully pinned, as WebAegis requires. Package names prefixed demo- are fictional.
+flask==3.0.3
+demo-yamlparse==1.2.0
+demo-httpclient==0.9.1
+gunicorn==22.0.0

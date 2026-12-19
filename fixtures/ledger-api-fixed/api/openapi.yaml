@@ -1,0 +1,38 @@
+openapi: 3.1.0
+info:
+  title: Ledger API
+  version: 0.8.0
+servers:
+  - url: https://ledger.example/api
+security:
+  - bearerAuth: []
+paths:
+  /entries:
+    get:
+      summary: List ledger entries
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+  /statements/{name}:
+    get:
+      summary: Download a statement
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Not your statement }
+  /exports:
+    post:
+      summary: Start an export
+      responses:
+        "202": { description: Accepted }
+        "401": { description: Not signed in }
+  /admin/close-period:
+    post:
+      summary: Close an accounting period
+      responses:
+        "200": { description: Closed }
+        "401": { description: Not signed in }
+        "403": { description: Admins only }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }

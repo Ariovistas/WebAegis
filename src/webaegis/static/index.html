@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebAegis</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Web<span>Aegis</span></a>
+  <nav id="nav" class="nav" aria-label="Main" hidden>
+    <a href="#/" data-route="">Overview</a>
+    <a href="#/runs" data-route="runs">Runs</a>
+    <a href="#/compare" data-route="compare">Compare</a>
+    <a href="#/exceptions" data-route="exceptions">Exceptions</a>
+    <a href="#/policy" data-route="policy">Policy</a>
+    <a href="#/exports" data-route="exports" data-perm="export.read">Exports</a>
+    <a href="#/audit" data-route="audit" data-perm="audit.read">Audit</a>
+    <a href="#/admin" data-route="admin" data-perm="user.manage">Admin</a>
+  </nav>
+  <div id="who" class="who" hidden>
+    <span id="who-name"></span> <span id="who-role" class="pill"></span>
+    <button id="logout" class="ghost" type="button">Sign out</button>
+  </div>
+</header>
+
+<section id="login" class="login" hidden>
+  <form id="login-form" class="card narrow" autocomplete="on">
+    <h1>Sign in</h1>
+    <p class="muted">A local workspace. Accounts are created with <code>webaegis user add</code>.</p>
+    <label>Username <input name="username" id="login-user" autocomplete="username" required maxlength="40"></label>
+    <label>Password <input name="password" id="login-pass" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+</section>
+
+<main id="view" class="view" hidden></main>
+
+<aside id="drawer" class="drawer" hidden aria-label="Finding detail">
+  <button id="drawer-close" class="ghost close" type="button" aria-label="Close">Close</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<footer class="foot">Findings are observations from offline checks, not proof that something can be exploited. <span id="version"></span></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "ledger-api",
+  "version": "0.7.0",
+  "private": true,
+  "dependencies": {
+    "@demo/deepmerge": "1.1.0",
+    "@demo/ledger-sdk": "3.2.0",
+    "express": "4.19.2"
+  }
+}

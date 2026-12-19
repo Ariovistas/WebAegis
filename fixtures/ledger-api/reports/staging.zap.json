@@ -1,0 +1,44 @@
+{
+  "@version": "2.15.0",
+  "@generated": "Tue, 1 Dec 2026 10:00:00",
+  "site": [
+    {
+      "@name": "https://ledger.fixture.invalid",
+      "@host": "ledger.fixture.invalid",
+      "@port": "443",
+      "@ssl": "true",
+      "alerts": [
+        {
+          "pluginid": "10038", "alertRef": "10038-1", "alert": "Content Security Policy (CSP) Header Not Set",
+          "riskcode": "2", "confidence": "3", "cweid": "693",
+          "instances": [ { "uri": "https://ledger.fixture.invalid/", "method": "GET", "param": "", "evidence": "" } ]
+        },
+        {
+          "pluginid": "10037", "alertRef": "10037", "alert": "Server Leaks Information via X-Powered-By",
+          "riskcode": "1", "confidence": "2", "cweid": "200",
+          "instances": [ { "uri": "https://ledger.fixture.invalid/", "method": "GET", "param": "X-Powered-By", "evidence": "X-Powered-By: Express 4.19.2" } ]
+        },
+        {
+          "pluginid": "10010", "alertRef": "10010", "alert": "Cookie No HttpOnly Flag",
+          "riskcode": "1", "confidence": "2", "cweid": "1004",
+          "instances": [ { "uri": "https://ledger.fixture.invalid/session", "method": "POST", "param": "ledger_session", "evidence": "Set-Cookie: ledger_session" } ]
+        },
+        {
+          "pluginid": "10024", "alertRef": "10024", "alert": "Information Disclosure - Sensitive Information in URL",
+          "riskcode": "1", "confidence": "2", "cweid": "598",
+          "instances": [ { "uri": "https://ledger.fixture.invalid/entries?api_key=REDACTED&account=1", "method": "GET", "param": "api_key", "evidence": "api_key" } ]
+        },
+        {
+          "pluginid": "40018", "alertRef": "40018", "alert": "SQL Injection (active rule, must not be imported)",
+          "riskcode": "3", "confidence": "2", "cweid": "89",
+          "instances": [ { "uri": "https://ledger.fixture.invalid/entries?account=1", "method": "GET", "param": "account", "attack": "1' OR '1'='1" } ]
+        },
+        {
+          "pluginid": "10021", "alertRef": "10021", "alert": "X-Content-Type-Options Header Missing",
+          "riskcode": "1", "confidence": "0", "cweid": "693",
+          "instances": [ { "uri": "https://ledger.fixture.invalid/statements/q1.pdf", "method": "GET", "param": "x-content-type-options" } ]
+        }
+      ]
+    }
+  ]
+}

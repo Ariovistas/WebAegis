@@ -1,0 +1,10 @@
+{
+  "name": "shopfront-web",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@demo/templatr": "2.1.0",
+    "@demo/deepmerge": "1.0.4",
+    "express": "4.19.2"
+  }
+}

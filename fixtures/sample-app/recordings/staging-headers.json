@@ -1,0 +1,25 @@
+{
+  "webaegis_recording": 1,
+  "source": "Headers copied by hand from the isolated staging fixture. Cookie values replaced with REDACTED.",
+  "exchanges": [
+    {
+      "label": "GET /login",
+      "url_scheme": "https",
+      "content_type": "text/html; charset=utf-8",
+      "response_headers": [
+        ["Content-Type", "text/html; charset=utf-8"],
+        ["Content-Security-Policy-Report-Only", "default-src 'self'"],
+        ["Set-Cookie", "session=REDACTED; Path=/; Secure"]
+      ]
+    },
+    {
+      "label": "GET /api/orders",
+      "url_scheme": "https",
+      "content_type": "application/json",
+      "response_headers": [
+        ["Content-Type", "application/json"],
+        ["Strict-Transport-Security", "max-age=3600"]
+      ]
+    }
+  ]
+}

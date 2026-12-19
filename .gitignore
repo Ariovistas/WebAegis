@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# WebAegis workspaces and exports (staging holds copies of analyzed source)
+.webaegis/
+demo/
+exports/
+*.db
+*.db-wal
+*.db-shm
+
+# Node (optional UI smoke test)
+node_modules/
+
+# Secrets
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

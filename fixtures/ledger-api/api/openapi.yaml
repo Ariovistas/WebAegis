@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: Ledger API
+  version: 0.7.0
+servers:
+  - url: http://ledger.example/api
+security:
+  - bearerAuth: []
+paths:
+  /entries:
+    get:
+      summary: List ledger entries
+      parameters:
+        - name: api_key
+          in: query
+          schema: { type: string }
+      security:
+        - queryKey: []
+      responses:
+        "200": { description: OK }
+  /statements/{name}:
+    get:
+      summary: Download a statement
+      responses:
+        "200": { description: OK }
+  /exports:
+    post:
+      summary: Start an export
+      security: []
+      responses:
+        "202": { description: Accepted }
+  /admin/close-period:
+    post:
+      summary: Close an accounting period
+      security: []
+      responses:
+        "200": { description: Closed }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+    queryKey: { type: apiKey, in: query, name: api_key }
